@@ -18,6 +18,8 @@ const TILT_MAX = 4
 
 export function PayoutPanel() {
   const tiltRef = useRef<HTMLDivElement>(null)
+  const tiltFrame = useRef(0)
+  const tiltPointer = useRef({ x: 0, y: 0 })
   const [ready, setReady] = useState(false)
   const [auto, setAuto] = useState(WEEKS.length - 1)
   const [hoverWeek, setHoverWeek] = useState<number | null>(null)
@@ -28,6 +30,13 @@ export function PayoutPanel() {
     return () => clearTimeout(t)
   }, [])
 
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(tiltFrame.current)
+    },
+    [],
+  )
+
   useEffect(() => {
     if (!ready || hoverWeek !== null || prefersReducedMotion()) return
     const id = setInterval(() => setAuto((a) => (a + 1) % WEEKS.length), 1800)
@@ -37,13 +46,22 @@ export function PayoutPanel() {
   const handleMove = (e: PointerEvent<HTMLDivElement>) => {
     const el = tiltRef.current
     if (!el || e.pointerType !== 'mouse' || prefersReducedMotion()) return
-    const r = el.getBoundingClientRect()
-    const nx = (e.clientX - r.left) / r.width - 0.5
-    const ny = (e.clientY - r.top) / r.height - 0.5
-    el.style.transform = `perspective(1100px) rotateY(${nx * TILT_MAX}deg) rotateX(${-ny * TILT_MAX}deg)`
+    tiltPointer.current = { x: e.clientX, y: e.clientY }
+    if (tiltFrame.current) return
+    tiltFrame.current = requestAnimationFrame(() => {
+      tiltFrame.current = 0
+      const panel = tiltRef.current
+      if (!panel) return
+      const r = panel.getBoundingClientRect()
+      const nx = (tiltPointer.current.x - r.left) / r.width - 0.5
+      const ny = (tiltPointer.current.y - r.top) / r.height - 0.5
+      panel.style.transform = `perspective(1100px) rotateY(${nx * TILT_MAX}deg) rotateX(${-ny * TILT_MAX}deg)`
+    })
   }
 
   const handleLeave = () => {
+    cancelAnimationFrame(tiltFrame.current)
+    tiltFrame.current = 0
     if (tiltRef.current) tiltRef.current.style.transform = ''
   }
 

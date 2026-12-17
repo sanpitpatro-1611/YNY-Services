@@ -49,6 +49,8 @@
 }
 
 :root {
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
   color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -266,7 +268,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .yny-wave {
+  .yny-word-in,
+  .yny-bar-in,
+  .yny-wave,
+  .yny-curtain-up,
+  .yny-content-up,
+  .yny-face,
+  .yny-spotlight-in,
+  .yny-spotlight-out {
     animation: none;
   }
 }

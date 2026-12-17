@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import { Backdrop } from './backdrop'
 import type { SectionId } from './backdrops'
 
@@ -69,13 +69,27 @@ export function SpotlightCard({
   tabIndex?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
+  const frame = useRef(0)
+  const pointer = useRef({ x: 0, y: 0 })
+
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current)
+    },
+    [],
+  )
 
   const handleMove = (e: PointerEvent<HTMLDivElement>) => {
-    const el = ref.current
-    if (!el) return
-    const r = el.getBoundingClientRect()
-    el.style.setProperty('--sx', `${e.clientX - r.left}px`)
-    el.style.setProperty('--sy', `${e.clientY - r.top}px`)
+    pointer.current = { x: e.clientX, y: e.clientY }
+    if (frame.current) return
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--sx', `${pointer.current.x - r.left}px`)
+      el.style.setProperty('--sy', `${pointer.current.y - r.top}px`)
+    })
   }
 
   return (
