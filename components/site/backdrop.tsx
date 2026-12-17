@@ -31,7 +31,7 @@ function Effect({ kind }: { kind: BackdropEffect }) {
     case 'aurora':
       return <Aurora />
     case 'glass':
-      return <div className="absolute inset-0 bg-white/[0.03] backdrop-blur-2xl" />
+      return <div className="absolute inset-0 bg-white/[0.03] backdrop-blur-sm" />
     case 'grain':
       return (
         <div

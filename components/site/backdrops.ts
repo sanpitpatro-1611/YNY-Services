@@ -28,7 +28,13 @@ export type BackdropConfig = {
 }
 
 export const BACKDROPS = {
-  'home-hero': { effects: ['aurora', 'grain'] },
+  'home-hero': {
+    image: '/backdrops/yny-hero.png',
+    imageOpacity: 0.7,
+    tint: '#0C0514',
+    tintOpacity: 0.18,
+    effects: ['glass', 'aurora', 'grain'],
+  },
   'home-sources': {},
   'home-stats': {},
   'home-system': {},
@@ -36,9 +42,27 @@ export const BACKDROPS = {
   'home-growth': {},
   'home-loop': {},
   'home-cta': { effects: ['aurora', 'grain'] },
-  services: { effects: ['aurora'] },
-  results: {},
-  contact: { effects: ['aurora'] },
+  services: {
+    image: '/backdrops/yny-services.png',
+    imageOpacity: 0.7,
+    tint: '#0C0514',
+    tintOpacity: 0.18,
+    effects: ['glass', 'aurora', 'grain'],
+  },
+  results: {
+    image: '/backdrops/yny-results.png',
+    imageOpacity: 0.7,
+    tint: '#0C0514',
+    tintOpacity: 0.18,
+    effects: ['glass', 'grain'],
+  },
+  contact: {
+    image: '/backdrops/yny-contact.png',
+    imageOpacity: 0.7,
+    tint: '#0C0514',
+    tintOpacity: 0.18,
+    effects: ['glass', 'aurora', 'grain'],
+  },
 } satisfies Record<string, BackdropConfig>
 
 export type SectionId = keyof typeof BACKDROPS
